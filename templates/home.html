@@ -1,56 +1,130 @@
 {% extends "base.html" %}
-{% block title %}Home — Cayman Islands Driving Theory Test{% endblock %}
+{% block title %}Cayman Driving Test Practice – Free Theory Test Questions & Mock Exams{% endblock %}
+
+{# Needs {% block meta %}{% endblock %} inside <head> in base.html (see notes) #}
+{% block meta %}
+<meta name="description" content="Practise for the Cayman Islands driving theory test with {{ total }} questions, timed-style mock tests and instant feedback. Independent study aid.">
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:title" content="Cayman Driving Test Practice – Free Theory Test Questions & Mock Exams">
+<meta property="og:description" content="{{ total }} practice questions for the Cayman Islands driving theory test, with instant feedback.">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:type" content="website">
+<style>
+  button.mode-card{font:inherit;text-align:inherit;width:100%;cursor:pointer}
+  .seo-text h2{font-size:1.15rem;margin:1.4rem 0 .5rem;color:var(--navy)}
+  .seo-text p,.seo-text li{font-size:14px;line-height:1.65;color:#333}
+  .seo-text ul{padding-left:1.2rem}
+  .seo-text details{margin:.5rem 0;border:1px solid #ddd;border-radius:8px;padding:.6rem .9rem}
+  .seo-text summary{font-weight:700;cursor:pointer}
+</style>
+{% endblock %}
 
 {% block content %}
 <div class="card">
   <div class="hero">
     <div class="hero-flag">🇰🇾</div>
-    <h2>Ready to Practice?</h2>
-    <p>Prepare for your Cayman Islands driving theory test — {{ total }} questions in our full question bank</p>
+    <h1>Cayman Islands Driving Theory Test Practice</h1>
+    <p>Free practice questions with instant feedback — {{ total }} questions in our question bank</p>
   </div>
   <div class="card-body">
     <div class="stat-grid">
       <div class="stat"><div class="stat-num">{{ total }}</div><div class="stat-label">Total Questions</div></div>
-      <div class="stat"><div class="stat-num">80%</div><div class="stat-label">Pass Mark</div></div>
+      <div class="stat"><div class="stat-num">80%</div><div class="stat-label">Practice Pass Mark</div></div>
       <div class="stat"><div class="stat-num">20/25</div><div class="stat-label">Needed to Pass</div></div>
-      <div class="stat"><div class="stat-num">50 mph</div><div class="stat-label">Speed Limit</div></div>
+      <div class="stat"><div class="stat-num">50 mph</div><div class="stat-label">Top Speed Limit</div></div>
     </div>
 
     <div class="note">
-      💡 <strong>Pass requirement:</strong> Answer at least <strong>80%</strong> correctly to pass each practice set. Choose a mode below to begin!
+      💡 <strong>Practice pass mark:</strong> Answer at least <strong>80%</strong> correctly to pass each practice set. Choose a mode below to begin!
     </div>
 
-    <p style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px">🎯 Choose your practice mode:</p>
+    <h2 style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px">🎯 Choose your practice mode:</h2>
     <form method="POST" action="/start" id="modeForm">
-      <input type="hidden" name="mode" id="modeInput" value="random">
       <div class="mode-grid">
-        <div class="mode-card" onclick="selectMode('ppt1')">
+        <button type="submit" name="mode" value="ppt1" class="mode-card">
           <div class="mc-icon">📝</div>
-          <div class="mc-title">PPT Section 1</div>
-          <div class="mc-sub">Q1–25 · Official study bank</div>
-        </div>
-        <div class="mode-card" onclick="selectMode('ppt2')">
+          <div class="mc-title">Section 1</div>
+          <div class="mc-sub">Q1–25 · Vehicles, licensing &amp; basic rules</div>
+        </button>
+        <button type="submit" name="mode" value="ppt2" class="mode-card">
           <div class="mc-icon">📋</div>
-          <div class="mc-title">PPT Section 2</div>
-          <div class="mc-sub">Q26–50 · Official study bank</div>
-        </div>
-        <div class="mode-card" onclick="selectMode('extra')">
+          <div class="mc-title">Section 2</div>
+          <div class="mc-sub">Q26–50 · Road situations &amp; safety</div>
+        </button>
+        <button type="submit" name="mode" value="extra" class="mode-card">
           <div class="mc-icon">➕</div>
           <div class="mc-title">Extra Questions</div>
           <div class="mc-sub">Q51–120 · Additional practice</div>
-        </div>
-        <div class="mode-card" onclick="selectMode('random')">
+        </button>
+        <button type="submit" name="mode" value="random" class="mode-card">
           <div class="mc-icon">🔀</div>
           <div class="mc-title">Random Mix</div>
           <div class="mc-sub">25 random questions</div>
-        </div>
-        <div class="mode-card" onclick="selectMode('all')" style="grid-column:span 2">
+        </button>
+        <button type="submit" name="mode" value="all" class="mode-card" style="grid-column:span 2">
           <div class="mc-icon">🏆</div>
           <div class="mc-title">Full Challenge</div>
-          <div class="mc-sub">40 random questions from entire bank</div>
-        </div>
+          <div class="mc-sub">40 random questions from the entire bank</div>
+        </button>
       </div>
     </form>
+  </div>
+</div>
+
+{# ── Guides + explanatory text (this is the content search engines index) ── #}
+<div class="card">
+  <div class="card-body seo-text">
+
+    <h2>Free Cayman Islands driving test practice</h2>
+    <p>
+      Preparing for the Cayman Islands driving theory test is easier when you practise with realistic questions.
+      This site gives you {{ total }} multiple-choice questions on road rules, signs, speed limits and safe driving.
+      After every answer you see straight away whether you were right, and at the end you get a full review of the
+      questions you missed so you know exactly what to study next.
+    </p>
+
+    <h2>What the questions cover</h2>
+    <ul>
+      <li>Vehicle registration, licensing, insurance and inspection</li>
+      <li>Minimum driving ages and learner (provisional) driver rules, including L plates</li>
+      <li>Speed limits, stopping distances and safe following distance</li>
+      <li>Overtaking, lane use, roundabouts and junctions</li>
+      <li>Pedestrian crossings, school buses and vulnerable road users</li>
+      <li>Seatbelts, mobile phones, tiredness and drink-driving</li>
+      <li>Accidents, emergency vehicles and bad-weather driving</li>
+    </ul>
+
+    <h2>How to use the practice tests</h2>
+    <p>
+      Start with <strong>Section 1</strong> and <strong>Section 2</strong> to learn the core rules, then try the
+      <strong>Extra Questions</strong> for wider coverage. When you feel confident, take a <strong>Random Mix</strong>
+      or the <strong>Full Challenge</strong>. Aim for 80% or higher, then repeat a few times until the answers stick.
+    </p>
+
+    <h2>Study guides</h2>
+    <ul>
+      {% for slug, pg in pages.items() %}
+      <li><a href="{{ url_for('page', slug=slug) }}">{{ pg.h1 }}</a> — {{ pg.description }}</li>
+      {% endfor %}
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>Is this the official Cayman driving test?</summary>
+      <p>No. This is an independent study aid and is not affiliated with the Cayman Islands Department of Vehicle and Drivers' Licensing (DVDL). Always check the DVDL for the official handbook, current rules, fees and test bookings.</p>
+    </details>
+    <details>
+      <summary>How is the practice pass mark worked out?</summary>
+      <p>Each practice set uses an 80% pass mark (for example, 20 correct out of 25) so you can measure your progress. The pass mark and format of the real test are set by the DVDL and may differ.</p>
+    </details>
+    <details>
+      <summary>Will I see the same questions every time?</summary>
+      <p>The Random Mix and Full Challenge pick a different selection of questions each time, so you can keep practising without repeating the same set.</p>
+    </details>
+    <details>
+      <summary>Where do I book my driving test?</summary>
+      <p>Bookings are made through the DVDL. See our <a href="{{ url_for('page', slug='cayman-learner-permit') }}">learner's permit guide</a> for an overview, and confirm current requirements with the DVDL.</p>
+    </details>
   </div>
 </div>
 
@@ -58,17 +132,15 @@
 <div class="card">
   <div class="card-body">
 
-    {# PDF download section #}
-    <p style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px">📥 Road Safety PDF Book</p>
+    <h2 style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px">📥 Road Safety PDF Book</h2>
     <div style="display:flex;align-items:center;gap:14px;background:#eaf4fb;border:1px solid #aed6f1;border-radius:10px;padding:14px 16px;margin-bottom:20px">
       <div style="font-size:2.2rem;flex-shrink:0">📄</div>
       <div>
         <p style="margin:0 0 3px;font-size:14px;font-weight:700;color:#1a5276">Cayman Islands Road Safety Guide</p>
         <p style="margin:0 0 10px;font-size:13px;color:#444">
-          The official study resource for the <strong>Cayman driving test</strong> — covers road rules, signs,
-          speed limits, and safe driving practices required for your licence.
+          A study resource for the <strong>Cayman driving test</strong> — covers road rules, signs,
+          speed limits, and safe driving practices.
         </p>
-        {# ── Replace the href value with the actual path to your uploaded PDF file ── #}
         <a href="/static/road_safety.pdf"
            download
            style="display:inline-block;background:#1a5276;color:#fff;padding:7px 16px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:700">
@@ -77,22 +149,17 @@
       </div>
     </div>
 
-    {# Quick reference facts table (unchanged) #}
-    <p style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px">📋 Quick Reference Facts</p>
+    <h2 style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px">📋 Quick Reference Facts</h2>
     <table class="facts-table">
-      <tr><td class="facts-icon">🚗</td><td class="facts-label">Speed limit (Cayman Islands)</td><td class="facts-val">50 mph</td></tr>
+      <tr><td class="facts-icon">🚗</td><td class="facts-label">Highest speed limit (Cayman Islands)</td><td class="facts-val">50 mph</td></tr>
       <tr><td class="facts-icon">🏫</td><td class="facts-label">School zone speed limit</td><td class="facts-val">15 mph</td></tr>
     </table>
+    <p style="font-size:12px;color:#666;margin-top:10px">Always confirm rules and figures with the official DVDL handbook.</p>
 
   </div>
 </div>
-{% endblock %}
 
-{% block extra_scripts %}
-<script>
-function selectMode(mode) {
-  document.getElementById('modeInput').value = mode;
-  document.getElementById('modeForm').submit();
-}
-</script>
+<p style="font-size:12px;color:#666;text-align:center;margin:1rem 0">
+  Independent study aid — not affiliated with the Cayman Islands DVDL. For practice only.
+</p>
 {% endblock %}
