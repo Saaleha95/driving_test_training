@@ -1,14 +1,9 @@
 {% extends "base.html" %}
 {% block title %}Cayman Driving Test Practice – Free Theory Test Questions & Mock Exams{% endblock %}
 
-{# Needs {% block meta %}{% endblock %} inside <head> in base.html (see notes) #}
-{% block meta %}
-<meta name="description" content="Practise for the Cayman Islands driving theory test with {{ total }} questions, timed-style mock tests and instant feedback. Independent study aid.">
-<link rel="canonical" href="{{ canonical }}">
-<meta property="og:title" content="Cayman Driving Test Practice – Free Theory Test Questions & Mock Exams">
-<meta property="og:description" content="{{ total }} practice questions for the Cayman Islands driving theory test, with instant feedback.">
-<meta property="og:url" content="{{ canonical }}">
-<meta property="og:type" content="website">
+{% block description %}Practise for the Cayman Islands driving theory test with {{ total }} questions, mock tests and instant feedback. Independent study aid.{% endblock %}
+
+{% block extra_head %}
 <style>
   button.mode-card{font:inherit;text-align:inherit;width:100%;cursor:pointer}
   .seo-text h2{font-size:1.15rem;margin:1.4rem 0 .5rem;color:var(--navy)}
@@ -18,6 +13,35 @@
   .seo-text summary{font-weight:700;cursor:pointer}
 </style>
 {% endblock %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Cayman Driving Test",
+  "url": "https://drivingtestcayman.online/",
+  "description": "Independent practice questions for the Cayman Islands driving theory test"
+} | tojson }}
+</script>
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is this the official Cayman driving test?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. This is an independent study aid and is not affiliated with the Cayman Islands Department of Vehicle and Drivers' Licensing (DVDL). Always check the DVDL for the official handbook, current rules, fees and test bookings."}},
+    {"@type": "Question", "name": "How is the practice pass mark worked out?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Each practice set uses an 80% pass mark (for example, 20 correct out of 25) so you can measure your progress. The pass mark and format of the real test are set by the DVDL and may differ."}},
+    {"@type": "Question", "name": "Will I see the same questions every time?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The Random Mix and Full Challenge pick a different selection of questions each time, so you can keep practising without repeating the same set."}},
+    {"@type": "Question", "name": "Where do I book my driving test?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Bookings are made through the DVDL. Confirm current requirements with the DVDL before you book."}}
+  ]
+} | tojson }}
+</script>
+{% endblock %} inside <head> in base.html (see notes) #}
+
 
 {% block content %}
 <div class="card">
