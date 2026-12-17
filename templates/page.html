@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ p.title }}{% endblock %}
+{% block description %}{{ p.description }}{% endblock %}
+{% block og_type %}article{% endblock %}
+
+{% block extra_head %}
+<style>
+  .page-text h1{font-size:1.5rem;color:var(--navy);margin-bottom:.3rem}
+  .page-text h2{font-size:1.15rem;margin:1.4rem 0 .5rem;color:var(--navy)}
+  .page-text p,.page-text li{font-size:14px;line-height:1.65;color:#333;margin-bottom:.6rem}
+  .page-text ul{padding-left:1.2rem}
+  .q-sample{border:1px solid var(--border);border-radius:10px;padding:1rem;margin:.8rem 0}
+  .q-sample li{list-style:none;margin:.2rem 0}
+  .q-ans{color:var(--green);font-weight:700;font-size:13px}
+  .updated{font-size:12px;color:var(--muted);margin-bottom:1rem}
+</style>
+{% endblock %}
+
+{% block jsonld %}
+{% if faq_items %}
+<script type="application/ld+json">
+{{ {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq_items} | tojson }}
+</script>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-body page-text">
+    <h1>{{ p.h1 }}</h1>
+    <p class="updated">Last reviewed: {{ p.updated }}</p>
+
+    {% include 'pages/' ~ slug ~ '.html' ignore missing %}
+
+    {% if sample %}
+    <h2>Sample practice questions</h2>
+    {% for q in sample %}
+    <div class="q-sample">
+      <p><strong>{{ loop.index }}. {{ q.title }}</strong></p>
+      <ul>
+        {% for opt in q.options %}<li>{{ letters[loop.index0] }}. {{ opt }}</li>{% endfor %}
+      </ul>
+      <p class="q-ans">Answer: {{ letters[q.correct] }}. {{ q.options[q.correct] }}</p>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <form method="post" action="/start" style="margin-top:1.2rem">
+      <input type="hidden" name="mode" value="random">
+      <button class="btn btn-navy" type="submit">Start a mock test</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
